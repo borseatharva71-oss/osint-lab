@@ -1,0 +1,334 @@
+
+
+======================================================================
+PRACTICAL 1: Installation and Setup of Python Programming Environment
+======================================================================
+
+PROGRAM (Commands):
+
+python --version
+pip --version
+
+mkdir python_lab
+cd python_lab
+python -m venv venv
+
+# Activate the virtual environment
+# Windows:
+venv\Scripts\activate
+# macOS/Linux:
+source venv/bin/activate
+
+RESULT:
+Python and pip are successfully installed, verified, and an isolated virtual
+environment is ready for development.
+
+CONCLUSION:
+Using virtual environments isolates project dependencies, preventing version
+conflicts across different development tasks.
+
+
+======================================================================
+PRACTICAL 2: Variables, Operators, and Conditional Statements in Python
+======================================================================
+
+PROGRAM (conditionals.py):
+
+# Variables and Operators
+username = "admin"
+access_level = 3
+
+# Conditional statements
+if username == "admin" and access_level >= 3:
+    print("Access Granted: Full Administrative Privileges.")
+elif access_level > 0:
+    print("Access Granted: Standard User Privileges.")
+else:
+    print("Access Denied: Invalid Credentials.")
+
+RESULT:
+The script successfully evaluated variables and logical operators, branching
+into the correct conditional block.
+
+CONCLUSION:
+Conditional statements empower programs to make dynamic decisions based on
+variable inputs and logical states.
+
+
+======================================================================
+PRACTICAL 3: Loops and Functions in Python
+======================================================================
+
+PROGRAM (loops_functions.py):
+
+# Function definition with parameters and return value
+def calculate_factorial(n):
+    if n < 0:
+        return "Factorial not defined for negative numbers."
+    result = 1
+    for i in range(1, n + 1):
+        result *= i
+    return result
+
+# Testing with loops
+numbers = [0, 4, 5, -2]
+for num in numbers:
+    fact = calculate_factorial(num)
+    print(f"Factorial of {num} is: {fact}")
+
+RESULT:
+Successfully implemented loops to iterate through collections and functions to
+modularize factorial computations.
+
+CONCLUSION:
+Functions and loops reduce code redundancy, enhance readability, and
+facilitate reusable program structures.
+
+
+======================================================================
+PRACTICAL 4: String Handling and Regular Expressions Using Python
+======================================================================
+
+PROGRAM (regex_demo.py):
+
+import re
+
+log_line = "Failed password for root from 192.168.1.50 port 2222 error: Invalid user"
+
+# String manipulation
+print("Uppercase:", log_line.upper())
+print("Contains 'root':", "root" in log_line)
+
+# Regular Expression to extract IP address
+ip_pattern = r"\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b"
+match = re.search(ip_pattern, log_line)
+if match:
+    print(f"Extracted IP Address: {match.group()}")
+
+RESULT:
+String formatting techniques and regular expressions successfully extracted
+targeted patterns (like IP addresses) from text data.
+
+CONCLUSION:
+Regular expressions provide precise, flexible pattern matching essential for
+text parsing, log analysis, and data validation.
+
+
+======================================================================
+PRACTICAL 5: File Handling Concepts in Python
+======================================================================
+
+PROGRAM (file_ops.py):
+
+# Writing to a file
+with open("sample_data.txt", "w") as f:
+    f.write("Line 1: System started successfully.\n")
+    f.write("Line 2: User login detected from IP 10.0.0.5.\n")
+
+# Appending to a file
+with open("sample_data.txt", "a") as f:
+    f.write("Line 3: Warning - high memory usage detected.\n")
+
+# Reading from a file
+print("Reading file contents:")
+with open("sample_data.txt", "r") as f:
+    for line_num, line in enumerate(f, 1):
+        print(f"[{line_num}] {line.strip()}")
+
+RESULT:
+Files were created, appended with new logs, and read sequentially with proper
+resource management (with context manager).
+
+CONCLUSION:
+Context managers (with) ensure files are properly closed after operations,
+preventing resource leaks and data corruption.
+
+
+======================================================================
+PRACTICAL 6: Exception Handling and Modules in Python
+======================================================================
+
+PROGRAM (exception_demo.py):
+
+import math
+import sys
+
+def safe_divide(numerator, denominator):
+    try:
+        result = numerator / denominator
+        # Using math module
+        sqrt_val = math.sqrt(abs(result))
+        print(f"Division Result: {result}, Square Root of abs: {sqrt_val}")
+    except ZeroDivisionError:
+        print("Error: Division by zero is not allowed.")
+    except TypeError:
+        print("Error: Invalid data types provided for division.")
+    finally:
+        print("Execution completed for this operation.\n")
+
+safe_divide(25, 5)
+safe_divide(10, 0)
+
+RESULT:
+Exceptions like ZeroDivisionError were caught cleanly without crashing the
+program, and standard library modules (math, sys) were utilized successfully.
+
+CONCLUSION:
+Exception handling ensures robust software behavior by intercepting runtime
+errors and executing cleanup procedures.
+
+
+======================================================================
+PRACTICAL 7: Log File Analysis Using Python Scripting
+======================================================================
+
+PROGRAM
+
+Sample log file (auth.log):
+
+Jan 4 10:01:00 server sshd[123]: Failed password for invalid user admin from 192.168.1.10
+Jan 4 10:02:15 server sshd[124]: Accepted password for root from 192.168.1.50
+Jan 4 10:05:30 server sshd[125]: Failed password for root from 192.168.1.10
+
+Analysis script (log_analyzer.py):
+
+failed_attempts = 0
+target_ip = "192.168.1.10"
+
+print(f"Analyzing log for IP: {target_ip}...")
+
+with open("auth.log", "r") as f:
+    for line in f:
+        if "Failed password" in line and target_ip in line:
+            failed_attempts += 1
+
+print(f"Total failed login attempts from {target_ip}: {failed_attempts}")
+
+RESULT:
+The script successfully read the log file, filtered relevant failure entries,
+and computed the count for the specific IP address.
+
+CONCLUSION:
+Python log analysis automates security auditing, allowing administrators to
+detect malicious activity or brute-force attempts efficiently.
+
+
+======================================================================
+PRACTICAL 8: Hashing and File Integrity Checking Using Python
+======================================================================
+
+PROGRAM (integrity_check.py):
+
+import hashlib
+
+def generate_file_hash(filename, algorithm="sha256"):
+    hash_func = hashlib.new(algorithm)
+    with open(filename, "rb") as f:
+        while chunk := f.read(8192):
+            hash_func.update(chunk)
+    return hash_func.hexdigest()
+
+# Create a test file
+with open("important_config.conf", "w") as f:
+    f.write("db_host=localhost\ndb_user=root")
+
+# Calculate initial hash
+initial_hash = generate_file_hash("important_config.conf", "sha256")
+print(f"Initial SHA-256 Hash: {initial_hash}")
+
+# Simulate file modification
+with open("important_config.conf", "a") as f:
+    f.write("\ndb_pass=secret123")
+
+# Calculate new hash
+current_hash = generate_file_hash("important_config.conf", "sha256")
+print(f"Current SHA-256 Hash: {current_hash}")
+
+if initial_hash == current_hash:
+    print("File Integrity Status: Intact")
+else:
+    print("File Integrity Status: MODIFIED / CORRUPTED")
+
+RESULT:
+Cryptographic hashes were successfully generated before and after file
+modification, accurately detecting the alteration.
+
+CONCLUSION:
+File integrity monitoring using hashing algorithms is vital for detecting
+unauthorized file modifications and ensuring system security.
+
+
+======================================================================
+PRACTICAL 9: Basic Socket Programming and Port Scanning Concepts
+======================================================================
+
+PROGRAM (port_scanner.py):
+
+import socket
+from datetime import datetime
+
+target_host = "127.0.0.1"  # Localhost for safe testing
+ports_to_scan = [21, 22, 80, 443, 8080]
+
+print(f"Scanning target: {target_host} at {datetime.now()}")
+print("-" * 40)
+
+for port in ports_to_scan:
+    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s.settimeout(1.0)
+    result = s.connect_ex((target_host, port))
+    if result == 0:
+        print(f"Port {port}: OPEN")
+    else:
+        print(f"Port {port}: CLOSED")
+    s.close()
+
+RESULT:
+The socket program successfully tested connectivity against specified ports on
+the target host and reported their open/closed status.
+
+CONCLUSION:
+Socket programming enables network communication and reconnaissance tools like
+port scanners, which help map open services and audit network exposure.
+
+
+======================================================================
+PRACTICAL 10: Automation Scripts for System Administration Tasks
+======================================================================
+
+PROGRAM (sys_admin_automation.py):
+
+import os
+import shutil
+from datetime import datetime
+
+def check_disk_space(path="/"):
+    total, used, free = shutil.disk_usage(path)
+    print(f"--- Disk Usage for [{path}] ---")
+    print(f"Total: {total // (2**30)} GB")
+    print(f"Used:  {used // (2**30)} GB")
+    print(f"Free:  {free // (2**30)} GB")
+    usage_percent = (used / total) * 100
+    print(f"Usage Percentage: {usage_percent:.2f}%\n")
+
+def create_backup(source_dir, backup_dest):
+    if not os.path.exists(source_dir):
+        os.makedirs(source_dir)
+        with open(os.path.join(source_dir, "test.txt"), "w") as f:
+            f.write("Sample backup file content.")
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    backup_filename = f"backup_{timestamp}"
+    archive_path = shutil.make_archive(os.path.join(backup_dest, backup_filename), 'zip', source_dir)
+    print(f"Backup successfully created at: {archive_path}")
+
+# Run automated routines
+check_disk_space(".")
+create_backup("test_logs", "./")
+
+RESULT:
+The script successfully retrieved disk partition metrics and generated a
+compressed backup archive of the target directory.
+
+CONCLUSION:
+Python automation scripts streamline routine maintenance, reduce human error,
+and ensure consistent administrative workflows across IT environments.
