@@ -1,0 +1,158 @@
+=====================================================
+ OPERATING SYSTEM FUNDAMENTALS LAB - SIMPLE SUMMARY
+ M.Sc. Digital Forensics and Information Security (Sem I)
+=====================================================
+
+PRACTICAL 1: Install Linux (Ubuntu) using VirtualBox
+-----------------------------------------------------
+Idea: Run Linux inside a "virtual computer" without touching your real OS.
+Steps in short:
+ 1. Open VirtualBox -> click New.
+ 2. Name it Ubuntu-VM, select the Ubuntu ISO, type Linux / Ubuntu 64-bit.
+ 3. Give it RAM (2-4 GB) and 2 CPU cores.
+ 4. Create a virtual disk (25 GB, VDI, dynamically allocated).
+ 5. Start the VM and install Ubuntu (Normal installation,
+    "Erase disk" only erases the virtual disk, not your PC).
+ 6. Restart -> Ubuntu is ready.
+
+
+PRACTICAL 2: Basic Linux Commands and File Management
+-----------------------------------------------------
+ pwd                  Shows the folder you are currently in.
+ ls -la               Lists all files (including hidden) with details.
+ mkdir linux_lab      Creates a new folder named linux_lab.
+ cd linux_lab         Moves into that folder.
+ touch sample.txt     Creates an empty file.
+ echo "text" > file   Writes text into a file (overwrites it).
+ cat sample.txt       Displays the file contents.
+ cp a.txt b.txt       Copies a file.
+ mv b.txt c.txt       Moves or renames a file.
+ rm c.txt             Deletes a file.
+ cd ..                Goes one folder back (up).
+ rmdir linux_lab      Deletes an empty folder.
+ rm -rf linux_lab     Force-deletes a folder with everything inside
+                      (be careful, no undo!).
+
+
+PRACTICAL 3: User and Group Management
+-----------------------------------------------------
+ sudo su                          Become root (administrator).
+ sudo useradd -m -s /bin/bash student1
+                                  Creates user "student1" with a home
+                                  folder (-m) and bash shell (-s).
+ sudo passwd student1             Sets the user's password.
+ sudo groupadd developers         Creates a group called "developers".
+ sudo usermod -aG developers student1
+                                  Adds the user to that group
+                                  (-a = append, -G = group).
+ id student1                      Shows user ID and group IDs.
+ groups student1                  Shows which groups the user is in.
+ cat /etc/passwd | grep student1  Finds the user's entry in the user list file.
+ sudo usermod -c "text" student1  Changes the user's comment/description.
+ sudo userdel -r student1         Deletes the user and their home folder.
+ sudo groupdel developers         Deletes the group.
+
+
+PRACTICAL 4: Process and Task Management
+-----------------------------------------------------
+ top                Live view of running processes (press q to quit).
+ ps aux             One-time snapshot of all running processes.
+ ps aux | grep bash Shows only processes related to "bash".
+ sleep 300 &        Runs a command in the background (& = background).
+ jobs               Lists background jobs of the current terminal.
+ fg %1              Brings job number 1 to the foreground
+                    (Ctrl+C stops it).
+ kill <PID>         Politely asks a process (by its ID) to stop.
+ kill -9 <PID>      Force-kills a stuck process.
+
+
+PRACTICAL 5: Memory and Storage Management
+-----------------------------------------------------
+ free -h            Shows RAM and swap usage in readable units (MB/GB).
+ lsblk              Lists disks and partitions in a tree.
+ sudo fdisk -l      Shows detailed disk partition information.
+ df -h              Shows disk space used/free on each mounted drive.
+ du -sh /var/log    Shows total size of a particular folder.
+ swapon --show      Shows active swap space (disk used as extra RAM).
+
+
+PRACTICAL 6: File Permissions and Ownership
+-----------------------------------------------------
+ ls -l testfile.txt            Shows permissions and owner of a file.
+ sudo chown $USER:$USER file   Changes owner and group of the file
+                               to the current user.
+ chmod u+x,o-r file            Symbolic mode: give owner (u) execute,
+                               remove read from others (o).
+ chmod 754 file                Numeric mode:
+                                 7 = owner: read+write+execute
+                                 5 = group: read+execute
+                                 4 = others: read only
+
+ Permission values:  r = 4,  w = 2,  x = 1  (add them up)
+
+
+PRACTICAL 7: Shell Scripting Basics
+-----------------------------------------------------
+ nano myscript.sh   Opens the nano editor to write a script.
+ chmod +x myscript.sh   Makes the script executable.
+ ./myscript.sh      Runs the script.
+
+ What the script does:
+  - #!/bin/bash   -> tells the system to run it with Bash.
+  - echo          -> prints text on screen.
+  - read username -> takes input from the user and stores it in a variable.
+  - if ... else   -> checks a condition (if the name is "admin",
+                     grant access, otherwise restricted message).
+  - for i in {1..3} -> a loop that prints Count: 1, 2, 3.
+ Nano keys: Ctrl+O (save), Enter (confirm), Ctrl+X (exit).
+
+
+PRACTICAL 8: Package Installation (APT)
+-----------------------------------------------------
+ sudo apt update           Refreshes the list of available software.
+ sudo apt upgrade -y       Updates all installed software
+                           (-y = automatically say yes).
+ sudo apt install apache2 -y   Installs the Apache web server.
+ systemctl status apache2  Checks whether the service is running.
+ sudo apt remove apache2   Uninstalls the software (keeps config files).
+ sudo apt purge apache2 -y Uninstalls and deletes config files too.
+
+
+PRACTICAL 9: System Monitoring and Log Management
+-----------------------------------------------------
+ uptime               Shows how long the system has been running
+                      and the load average.
+ vmstat 2 5           Shows memory/CPU stats every 2 seconds, 5 times.
+ cd /var/log          Goes to the folder where system logs are stored.
+ sudo tail -n 30 auth.log
+                      Shows the last 30 lines of the login/authentication log.
+ journalctl -p err -b Shows error messages from the current boot.
+
+
+PRACTICAL 10: Backup and Recovery
+-----------------------------------------------------
+ mkdir my_backup_test             Creates a test folder.
+ touch my_backup_test/doc{1..3}.txt
+                                  Creates doc1.txt, doc2.txt, doc3.txt.
+ tar -czvf backup.tar.gz my_backup_test/
+                                  Creates a compressed backup archive
+                                  (c = create, z = gzip, v = verbose,
+                                   f = file name).
+ tar -tvf backup.tar.gz           Lists what is inside the archive.
+ mkdir restored_folder            Creates a folder for restoring.
+ tar -xzvf backup.tar.gz -C restored_folder/
+                                  Extracts the backup into that folder
+                                  (x = extract, -C = target folder).
+ rsync -avz my_backup_test/ /tmp/backup_destination/
+                                  Syncs/copies the folder efficiently
+                                  (a = archive mode, v = verbose,
+                                   z = compress during transfer).
+
+
+=====================================================
+ QUICK ONE-LINE SUMMARY OF THE WHOLE MANUAL
+=====================================================
+Install Linux in a VM, then learn to: navigate and manage files,
+manage users/groups, control processes, check memory/disk, set
+permissions, write shell scripts, install software with apt,
+monitor system logs, and make backups with tar/rsync.
